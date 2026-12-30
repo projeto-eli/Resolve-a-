@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="RESOLVE AÍ — orientações simples para organizar o próximo passo em problemas de consumo.">
+<title>RESOLVE AÍ — Seu próximo passo, sem complicação</title>
+<style>
+:root{--ink:#17233b;--muted:#61708a;--blue:#2357d8;--pale:#eef3ff;--line:#e3e9f3;--green:#16794a;--bg:#f7f9fc}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{background:linear-gradient(135deg,#173b9b,#3474ed);color:white;padding:34px 20px 48px}
+.wrap{max-width:900px;margin:auto}.brand{font-size:14px;font-weight:800;letter-spacing:2px}.hero h1{font-size:clamp(30px,6vw,48px);line-height:1.08;margin:14px 0 10px}.hero p{font-size:17px;max-width:620px;margin:0;color:#e9efff}
+main{max-width:900px;margin:-22px auto 50px;padding:0 16px}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 12px 35px #1d37600d;margin-bottom:16px}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:1.2px;color:var(--blue);text-transform:uppercase}
+h2{font-size:23px;margin:5px 0 7px}.sub{color:var(--muted);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:11px}
+.choice{border:1px solid var(--line);border-radius:13px;background:white;text-align:left;padding:15px;cursor:pointer;color:var(--ink);font:inherit;transition:.15s}
+.choice:hover,.choice:focus{border-color:var(--blue);background:var(--pale);outline:none}
+.choice strong{display:block;margin:5px 0}.choice span{font-size:13px;color:var(--muted)}
+.icon{font-size:23px}
+.hidden{display:none}.steps{counter-reset:step;display:grid;gap:12px;margin:18px 0}
+.step{display:grid;grid-template-columns:34px 1fr;gap:11px;align-items:start}.num{background:var(--pale);color:var(--blue);font-weight:800;border-radius:50%;width:32px;height:32px;display:grid;place-items:center}
+.step p{margin:2px 0 0;color:#40506a}
+.note{background:#f5f8ff;border-left:4px solid var(--blue);padding:12px 14px;border-radius:8px;color:#33435f;margin:15px 0}
+textarea{width:100%;min-height:145px;border:1px solid var(--line);border-radius:12px;padding:13px;font:inherit;color:var(--ink);resize:vertical}
+button.action{background:var(--blue);border:0;color:white;font:inherit;font-weight:700;border-radius:10px;padding:11px 16px;cursor:pointer;margin-top:10px}
+button.secondary{background:white;border:1px solid var(--line);color:var(--ink)}
+.actions{display:flex;gap:9px;flex-wrap:wrap}
+footer{max-width:900px;margin:0 auto 35px;padding:0 18px;color:var(--muted);font-size:12px}
+.small{font-size:13px;color:var(--muted)}.tag{display:inline-block;background:#eaf7ef;color:var(--green);padding:4px 9px;border-radius:99px;font-size:12px;font-weight:700}
+a{color:var(--blue)}
+@media(max-width:520px){.panel{padding:17px}.hero p{font-size:15px}}
+</style>
+</head>
+<body>
+<header><div class="wrap hero">
+  <div class="brand">RESOLVE AÍ</div>
+  <h1>Seu próximo passo,<br>sem complicação.</h1>
+  <p>Conte o que aconteceu. A gente ajuda você a organizar o que verificar, quais documentos separar e como começar a resolver.</p>
+</div></header>
+<main>
+<section class="panel" id="home">
+  <div class="eyebrow">Comece por aqui</div>
+  <h2>Qual situação parece com a sua?</h2>
+  <p class="sub">Escolha uma opção para receber um roteiro inicial, simples e prático.</p>
+  <div class="grid">
+    <button class="choice" data-case="delivery"><div class="icon">📦</div><strong>Minha compra não chegou</strong><span>Pedido atrasado ou não entregue</span></button>
+    <button class="choice" data-case="charge"><div class="icon">💳</div><strong>Estão me cobrando errado</strong><span>Cobrança que você não reconhece ou já pagou</span></button>
+    <button class="choice" data-case="cancel"><div class="icon">🧾</div><strong>Quero cancelar um serviço</strong><span>Pedido de cancelamento ou cobrança posterior</span></button>
+    <button class="choice" data-case="defect"><div class="icon">🛠️</div><strong>Meu produto veio com defeito</strong><span>Produto com problema ou diferente do anunciado</span></button>
+    <button class="choice" data-case="refund"><div class="icon">↩️</div><strong>Não recebi meu reembolso</strong><span>Devolução ou estorno pendente</span></button>
+  </div>
+</section>
+<section class="panel hidden" id="result" aria-live="polite">
+  <div class="eyebrow">Seu roteiro inicial</div>
+  <h2 id="caseTitle"></h2>
+  <p class="sub" id="caseIntro"></p>
+  <div class="steps" id="steps"></div>
+  <div class="note" id="caution"></div>
+  <h2 style="font-size:19px">Mensagem que você pode adaptar</h2>
+  <p class="small">Confira os dados e substitua os trechos entre colchetes antes de enviar.</p>
+  <textarea id="message" aria-label="Mensagem sugerida"></textarea>
+  <div class="actions">
+    <button class="action" id="copy">Copiar mensagem</button>
+    <button class="action secondary" id="back">Escolher outro problema</button>
+  </div>
+  <p class="small" id="copyStatus" role="status"></p>
+</section>
+<section class="panel">
+  <div class="eyebrow">Nossa proposta</div>
+  <h2>Orientação clara, sem julgamento.</h2>
+  <p class="sub">O RESOLVE AÍ está em versão inicial. Nosso objetivo é transformar situações confusas em passos organizados, para você saber por onde começar.</p>
+  <span class="tag">Protótipo gratuito</span>
+</section>
+</main>
+<footer>
+  <strong>Atenção:</strong> este site oferece informação geral e modelos de comunicação, não consultoria jurídica nem garantia de resultado. As regras e os prazos dependem do caso concreto. Não informe senhas, dados bancários, documentos pessoais ou códigos de segurança. Para orientação oficial, consulte o Procon do seu estado ou os canais públicos competentes.
+</footer>
+<script>
+const cases = {
+delivery:{title:"Minha compra não chegou",intro:"Comece reunindo os dados do pedido e registrando o contato com a loja.",steps:[
+"Confira a data ou o prazo de entrega informado no momento da compra e veja se houve atualização no rastreamento.",
+"Separe o número do pedido, comprovante de pagamento, confirmação da compra e capturas de tela do prazo prometido.",
+"Entre em contato com a loja por um canal oficial. Informe que o prazo terminou e peça uma previsão objetiva ou uma solução.",
+"Guarde o protocolo, a data e a resposta recebida. Se não houver solução, procure o Procon ou a plataforma oficial de resolução de conflitos adequada ao caso."
+],caution:"Não clique em links inesperados enviados por supostos entregadores e não compartilhe códigos de confirmação.",message:"Olá! Fiz a compra do pedido [NÚMERO DO PEDIDO] em [DATA], com prazo de entrega informado para [DATA]. Até o momento, não recebi o produto. Gostaria de uma atualização sobre a entrega e de uma solução para o caso. Aguardo retorno por este canal. Obrigado(a)."},
+charge:{title:"Estão me cobrando errado",intro:"Antes de contestar, identifique exatamente a cobrança e reúna os comprovantes.",steps:[
+"Confira o nome do estabelecimento, a data, o valor e a descrição da cobrança. Verifique se pode ser uma compra de outra pessoa autorizada ou uma assinatura.",
+"Se você reconhece a empresa, mas discorda do valor ou já pagou, separe fatura, recibo, comprovante e conversas relacionadas.",
+"Contate a empresa por um canal oficial e peça a discriminação da cobrança, a correção ou a confirmação do pagamento. Anote o protocolo.",
+"Se não reconhecer uma transação no cartão ou na conta, contate imediatamente o banco ou emissor pelo aplicativo ou telefone oficial para contestar e proteger a conta."
+],caution:"Nunca envie senha, código SMS, token ou número completo do cartão em mensagens. Em suspeita de fraude, fale diretamente com seu banco.",message:"Olá! Identifiquei uma cobrança de [VALOR], em [DATA], relacionada a [DESCRIÇÃO]. Não consegui identificar/entender essa cobrança porque [EXPLIQUE BREVEMENTE]. Solicito a verificação e o envio da discriminação ou do comprovante correspondente, além da correção caso seja constatado erro. Peço, por gentileza, o número de protocolo. Obrigado(a)."},
+cancel:{title:"Quero cancelar um serviço",intro:"Organize as informações do contrato e faça o pedido por um canal que gere registro.",steps:[
+"Localize contrato, número de cliente, faturas recentes e as condições de cancelamento informadas pela empresa.",
+"Use o canal oficial de atendimento e solicite expressamente o cancelamento. Pergunte se existe alguma etapa pendente ou valor proporcional devido.",
+"Peça confirmação por escrito, número de protocolo e a data efetiva do encerramento.",
+"Confira as próximas faturas. Se houver cobrança após o cancelamento, reúna o comprovante do pedido e conteste com a empresa."
+],caution:"As condições variam conforme o tipo de serviço e contrato. Em compras ou contratações feitas fora do estabelecimento, pode existir direito de arrependimento em prazo legal específico; confirme se ele se aplica ao seu caso.",message:"Olá! Solicito o cancelamento do serviço [NOME DO SERVIÇO], vinculado ao cadastro/contrato [REFERÊNCIA]. Peço a confirmação do recebimento deste pedido, a data efetiva do cancelamento e a informação sobre eventual valor final devido. Por favor, envie também o número de protocolo. Obrigado(a)."},
+defect:{title:"Meu produto veio com defeito",intro:"Registre o problema antes de tentar qualquer reparo por conta própria.",steps:[
+"Fotografe ou grave o defeito e anote quando percebeu o problema. Preserve embalagem, acessórios e comprovante de compra, se possível.",
+"Consulte a garantia e o canal oficial do fabricante ou vendedor. Descreva o defeito com clareza e informe quando o produto foi comprado.",
+"Solicite orientação sobre avaliação ou reparo e peça comprovante de entrega do produto e protocolo de atendimento.",
+"Se a situação não for resolvida, registre a tentativa de solução e procure o Procon ou outro canal oficial apropriado."
+],caution:"Não abra nem tente consertar o produto antes de verificar as condições de garantia, pois isso pode dificultar a avaliação.",message:"Olá! Comprei o produto [PRODUTO], em [DATA], pedido/nota [REFERÊNCIA]. O produto apresenta o seguinte problema: [DESCREVA O DEFEITO]. Gostaria de orientação para avaliação e solução, conforme a garantia e as regras aplicáveis. Peço o registro deste atendimento e o número de protocolo. Obrigado(a)."},
+refund:{title:"Não recebi meu reembolso",intro:"O primeiro passo é confirmar se o reembolso foi aprovado e qual prazo foi informado.",steps:[
+"Localize o comprovante de devolução ou cancelamento e a mensagem que confirma a aprovação do reembolso.",
+"Confira o meio de pagamento e o prazo informado para o estorno. Em cartão, verifique também as faturas seguintes e as orientações do emissor.",
+"Contate a loja ou prestador e solicite a data de processamento, o valor e um comprovante ou identificador da transação.",
+"Se a empresa informar que já processou, mas o valor não aparecer, consulte também o banco ou emissor do meio de pagamento. Guarde todos os protocolos."
+],caution:"O prazo e a forma de devolução podem variar conforme o meio de pagamento e a situação. Não forneça senha ou código de segurança para receber estorno.",message:"Olá! Meu pedido de reembolso referente a [COMPRA/SERVIÇO], no valor de [VALOR], foi solicitado/aprovado em [DATA], mas ainda não identifiquei o crédito. Poderiam confirmar se o reembolso foi processado, informar a data, o meio utilizado e o prazo previsto para aparecer? Peço, por gentileza, o protocolo deste atendimento. Obrigado(a)."}
+};
+const result=document.getElementById('result'), home=document.getElementById('home');
+document.querySelectorAll('[data-case]').forEach(btn=>btn.addEventListener('click',()=>{
+ const c=cases[btn.dataset.case]; document.getElementById('caseTitle').textContent=c.title;
+ document.getElementById('caseIntro').textContent=c.intro;
+ document.getElementById('steps').innerHTML=c.steps.map((s,i)=>`<div class="step"><div class="num">${i+1}</div><p>${s}</p></div>`).join('');
+ document.getElementById('caution').textContent=c.caution; document.getElementById('message').value=c.message;
+ home.classList.add('hidden'); result.classList.remove('hidden'); result.scrollIntoView({behavior:'smooth',block:'start'});
+}));
+document.getElementById('back').addEventListener('click',()=>{result.classList.add('hidden');home.classList.remove('hidden');home.scrollIntoView({behavior:'smooth'});});
+document.getElementById('copy').addEventListener('click',async()=>{
+ const t=document.getElementById('message'); try{await navigator.clipboard.writeText(t.value);document.getElementById('copyStatus').textContent='Mensagem copiada. Revise e complete os campos antes de enviar.';}catch(e){t.select();document.execCommand('copy');document.getElementById('copyStatus').textContent='Selecione e copie a mensagem, se a cópia automática não funcionar.';}
+});
+</script>
+</body></html>
